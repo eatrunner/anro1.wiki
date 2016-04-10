@@ -22,19 +22,19 @@ HOW_TO:
 # Tutorial Git:
 https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches
 # MSG:
-MAP MSG
-STRING 
-INT X
+MAP MSG:
+STRING ,
+INT X,
 INT Y
 
-CAR MSG
-INT ID
-INT X
+CAR MSG:
+INT ID,
+INT X,
 INT Y
 
-LIGHTS MSG
-INT X
-INT Y
+LIGHTS MSG:
+INT X,
+INT Y,
 INT COLOR
 
 TURNS MSG 
