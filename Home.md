@@ -21,3 +21,23 @@ HOW_TO:
 ![](https://github.com/eatrunner/anro1/blob/karol/Dokumentacja/TRASA.JPG)
 # Tutorial Git:
 https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches
+# MSG:
+MAP MSG
+STRING 
+INT X
+INT Y
+
+CAR MSG
+INT ID
+INT X
+INT Y
+
+LIGHTS MSG
+INT X
+INT Y
+INT COLOR
+
+TURNS MSG 
+INT X
+INT Y
+INT DIRECTION(-1 LEWO; 1 PRAWO)
