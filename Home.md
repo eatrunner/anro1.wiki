@@ -19,3 +19,5 @@ HOW_TO:
 ***
 # Trasa:
 ![](https://github.com/eatrunner/anro1/blob/karol/Dokumentacja/TRASA.JPG)
+# Tutorial Git:
+https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches
