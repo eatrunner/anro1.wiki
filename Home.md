@@ -17,3 +17,5 @@ HOW_TO:
 # Schemat wstępny:
 ![](https://github.com/eatrunner/anro1/blob/master/Dokumentacja/Schemat.jpg)
 ***
+# Trasa:
+https://github.com/eatrunner/anro1/blob/karol/Dokumentacja/TRASA.JPG
