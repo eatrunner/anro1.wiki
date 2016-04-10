@@ -24,20 +24,20 @@ https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches
 # MSG:
 MAP MSG:
 STRING ,
-INT X,
-INT Y
+FLOAT X,
+FLOAT Y
 
 CAR MSG:
 INT ID,
-INT X,
-INT Y
+FLOAT X,
+FLOAT Y
 
 LIGHTS MSG:
-INT X,
-INT Y,
+FLOAT X,
+FLOAT Y,
 INT COLOR
 
 TURNS MSG :
-INT X,
-INT Y,
+FLOAT X,
+FLOAT Y,
 INT DIRECTION(-1 LEWO; 1 PRAWO)
