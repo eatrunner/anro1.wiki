@@ -10,7 +10,7 @@ HOW_TO:
 
 ***
 # Opis działania:
-1. Uruchamiamy map, który w kółko nadaje na topic map_info informacje o zakretach i skrzyzowaniach.
+1. Uruchamiamy Map, który w kółko nadaje na topic map_info informacje o zakretach i skrzyzowaniach.
 2. Otwieramy kolejny terminal i uruchamiamy węzeł Turns, który nasłuchuje map_info i pobiera info jakie są zakręty i magazynuje je w jakiejś strukturze.
 3. Otwieramy kolejny terminal i uruchamiamy węzeł Lights, który nasłuchuje map_info i pobiera info jakie skrzyżowania i magazynuje je w jakiejś strukturze.
 4. Lights nadaje na lights_info po kolei informacje o stanie każdych ze świateł(położenie, kolor).
