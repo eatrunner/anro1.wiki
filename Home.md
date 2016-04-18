@@ -4,9 +4,11 @@
 
 ***
 HOW_TO:
-* Utworzyć pakiet anro1 poleceniem: catkin_create_pkg anro1 std_msgs rospy roscpp
 * Poleceniem git clone skopiować repo do katalogu */catkin_ws/src/
-* Upewnić się że katalog anro1 zawiera kod z repo
+* Skompilować poleceniem: ``catkin_make``
+* wpisać polecenie source ``./devel/setup.bash ``
+*  uruchmomić polecenim: ``roslaunch anro1 city.launch``
+
 
 ***
 # Opis działania:
