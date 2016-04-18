@@ -13,7 +13,7 @@ Autorzy:
 
 ***
 ## Zadanie:
-Stworzyć model "autonomicznych" samochodzików jeżdżących po trasie. Trasa zawiera skrzyżowania, na których ruch jest organizowany poprzez światła drogowe.
+Model "autonomicznych" samochodzików jeżdżących po trasie. Trasa zawiera skrzyżowania, na których ruch jest organizowany poprzez światła drogowe.
 
 ***
 ## Wykonanie:
@@ -29,14 +29,12 @@ Każdy moduł pełni funkcję ROS Node, czyli może nasłuchiwać i nadawać na 
 ![xxx](https://github.com/eatrunner/anro1/blob/karol/Dokumentacja/Schemat.jpg)
 
 
+
 ***
 
 ## Opis modułów:
 ### 1. Map
-Map tworzy pobiera informacje o mapie z pliku typu .txt tworzy ją i następnie wysyła informacje o sposobie jej wyświetlania Rviza. Jeżeli mapa wykryje subskrybentów na Topic'u "map_info" jednorazowo wysyła informacje o każdym zakręcie i skrzyżowaniu w kolejności ich występowania na mapie na ten Topic. Nadaje je w postaci map.msg. Zawartość map.msg:  
-int x - składowa położenia x  
-int y - składowa położenia y  
-string type („fourLanes”,”UpLeft”,”UpRight”,”DownLeft”,”DownRight”) - rodzaj elementu na mapie (cztery krzyżujące się linie, droga w górę i lewo, droga w górę i prawo, droga w dół i lewo, droga w dół i prawo)
+Map tworzy pobiera informacje o mapie z pliku typu .txt tworzy ją i następnie wysyła informacje o sposobie jej wyświetlania Rviza. Trasa składa się z dróg jednokierunkowych. Jeżeli mapa wykryje subskrybentów na Topic'u "map_info" jednorazowo wysyła informacje o każdym zakręcie i skrzyżowaniu w kolejności ich występowania na mapie na ten Topic. Nadaje je w postaci map.msg. Zawartość map.msg:  
 
 ### 2. Turns
 Turns pobiera informacje od o zakrętach z Topicu "map_info" i zapisuje je do listy. Jak wykryje subskrybenta na turns_info wysyła wektor zakretów z informacją o położeniu i możliwych kierunkach jazdy na tych zakrętach.
@@ -45,7 +43,38 @@ Turns pobiera informacje od o zakrętach z Topicu "map_info" i zapisuje je do li
 Lights pobiera informacje od o zakrętach z Topicu "map_info" i zapisuje je do listy. Jak wykryje subskrybenta na "lights_info" wysyła wektor skrzyżowań z informacją o położeniu i informacją, w którym kierunku są zielone światła.
 
 ### 4. Car
-Nasłuchuje Topici "turns_info" i "lights_info". Wyszukuje zakret lub skrzyzowanie na które się kieruje na podstawie połozenia.  
-Po uruchomieniu na pierwszym zakręcie z turns.msg. Po odpytaniu zakretu zmienia odpowiednio wektor przesunięcia i kieruje się do kolejnego elementu (zakręt, skrzyżowanie) na trasie. Po dojechaniu odpowiednio blisko (wielkość radius) kolejnego elementu znajduje go w wektorze i pobiera informacje dotyczące kierunku i znowu aktualizuje wektor przesunięcia.
-
+Obsługuje każdy samochód z osobna. Jeżeli chcemy uruchomić kolejny samochód należy otworzyć nowy terminal i włączyć tam nowy węzeł Car podając id nowego samochodu jako argument. Jeżeli chcemy dodać samochód o id już istniejącego samochodu to stary samochód zostanie wyłączony i nowy zostanie wstawiony.
+Nasłuchuje Topici "turns_info" i "lights_info". Wyszukuje zakręt lub skrzyżowanie, na które się kieruje na podstawie położenia.  
+Po uruchomieniu na pierwszym zakręcie z turns.msg kieruje się w kierunku wskazanym przez ten zakręt. Robi to poprzez odpowiednią zmianę wektora przesunięcia i kieruje się do kolejnego elementu (zakręt, skrzyżowanie) na trasie. Po dojechaniu odpowiednio blisko (wielkość radius) kolejnego elementu znajduje go w wektorze zakrętów lub skrzyżowań i pobiera informacje dotyczące kierunku i znowu aktualizuje wektor przesunięcia.
+Każdy uruchomiony węzeł Car nadaje na Topic "car_info" informacje o swoim położeniu i rozmiarze. Pozwala to uniknąć kolizji pomiędzy poszczególnymi pojazdami.
 ### 5. View
+Nasluchuje Topici "lights_info", "car_info" i w funkcji callback modeluje i wysyła informacje o sposobie wizualizacji do RVIZ.
+
+***
+## Rodzaje wykorzystanych ROS Msg:
+* map.msg:  
+int x - składowa położenia x  
+int y - składowa położenia y  
+string type („fourLanes”,”UpLeft”,”UpRight”,”DownLeft”,”DownRight”) - rodzaj elementu na mapie (cztery krzyżujące się linie, droga w górę i lewo, droga w górę i prawo, droga w dół i lewo, droga w dół i prawo)
+* turnsVector.msg:  
+turn[ ] turns - wektor wiadomości turn  
+uint8 size - wielkosc wektora  
+* turn.msg:  
+float64 x - składowa położenia x  
+float64 y - składowa położenia y  
+bool NS- true to można jechać na północ, false to można jechać na południe
+bool WM - true to można jechać na zachód, false to można jechać na zachód
+* lightsVector.msg:  
+light[ ] lights - wektor wiadomości light  
+uint8 size - wielkosc wektora  
+* light.msg:  
+float64 x - składowa położenia x  
+float64 y - składowa położenia y  
+bool NS- true to zielone północ-południe  
+bool WM - true zielone wschód-zachód  
+* car.msg:  
+int64 id – podawany jako argument przy tworzeniu node CAR  
+float64 x - składowa położenia x  
+float64 y - składowa położenia y  
+float64 scale – wielkość samochodu  
+
