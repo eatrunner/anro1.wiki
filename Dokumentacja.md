@@ -34,7 +34,7 @@ Każdy moduł pełni funkcję ROS Node, czyli może nasłuchiwać i nadawać na 
 
 ## Opis modułów:
 ### 1. Map
-Map tworzy pobiera informacje o mapie z pliku typu .txt tworzy ją i następnie wysyła informacje o sposobie jej wyświetlania Rviza. Trasa składa się z dróg jednokierunkowych. Jeżeli mapa wykryje subskrybentów na Topic'u "map_info" jednorazowo wysyła informacje o każdym zakręcie i skrzyżowaniu w kolejności ich występowania na mapie na ten Topic. Nadaje je w postaci map.msg. Zawartość map.msg:  
+Map pobiera informacje o mapie z pliku typu .txt tworzy ją i następnie wysyła informacje o sposobie jej wyświetlania Rviza. Trasa składa się z dróg jednokierunkowych. Jeżeli mapa wykryje subskrybentów na Topic'u "map_info" jednorazowo wysyła informacje o każdym zakręcie i skrzyżowaniu w kolejności ich występowania na mapie na ten Topic. Nadaje je w postaci map.msg. Zawartość map.msg:  
 
 ### 2. Turns
 Turns pobiera informacje od o zakrętach z Topicu "map_info" i zapisuje je do listy. Jak wykryje subskrybenta na turns_info wysyła wektor zakretów z informacją o położeniu i możliwych kierunkach jazdy na tych zakrętach.
