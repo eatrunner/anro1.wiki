@@ -18,4 +18,8 @@ Stworzyć model "autonomicznych" samochodzików jeżdżących po trasie. Trasa z
 ***
 ### Wykonanie:
 Projekt został podzielony na 5 modułów:
-1. Map 1. 
+* Map
+* Turns
+* Lights
+* Car
+* Model
