@@ -44,7 +44,7 @@ Lights pobiera informacje od o zakrętach z Topicu "map_info" i zapisuje je do l
 
 ### 4. Car
 Obsługuje każdy samochód z osobna. Jeżeli chcemy uruchomić kolejny samochód należy otworzyć nowy terminal i włączyć tam nowy węzeł Car podając id nowego samochodu jako argument. Jeżeli chcemy dodać samochód o id już istniejącego samochodu to stary samochód zostanie wyłączony i nowy zostanie wstawiony.
-Nasłuchuje Topici "turns_info" i "lights_info". Wyszukuje zakręt lub skrzyżowanie, na które się kieruje na podstawie położenia.  
+Nasłuchuje Topic'ów "turns_info", "lights_info" i "car_info". Wyszukuje zakręt lub skrzyżowanie, na które się kieruje na podstawie położenia.  
 Po uruchomieniu na pierwszym zakręcie z turns.msg kieruje się w kierunku wskazanym przez ten zakręt. Robi to poprzez odpowiednią zmianę wektora przesunięcia i kieruje się do kolejnego elementu (zakręt, skrzyżowanie) na trasie. Po dojechaniu odpowiednio blisko (wielkość radius) kolejnego elementu znajduje go w wektorze zakrętów lub skrzyżowań i pobiera informacje dotyczące kierunku i znowu aktualizuje wektor przesunięcia.
 Każdy uruchomiony węzeł Car nadaje na Topic "car_info" informacje o swoim położeniu i rozmiarze. Pozwala to uniknąć kolizji pomiędzy poszczególnymi pojazdami.
 ### 5. View
