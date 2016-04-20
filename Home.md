@@ -1,13 +1,13 @@
 
 ***
-# Terminy: Beta - 18.04, Final - 25.04
+# Terminy: Final - 16.05
 
 ***
 HOW_TO:
 * Poleceniem git clone skopiować repo do katalogu */catkin_ws/src/
 * Skompilować poleceniem: ``catkin_make``
 * wpisać polecenie source ``./devel/setup.bash ``
-*  uruchmomić polecenim: ``roslaunch anro1 city.launch``
+*  uruchmomić poleceniem: ``roslaunch anro1 city.launch``
 
 
 ***
