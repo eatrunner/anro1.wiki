@@ -9,6 +9,7 @@ Autorzy:
 * Michał Pilarek
 * Antek Różański
 * Paweł Rybak
+* Konrad Sobolewski
 * Kacper Szczypior
 
 ***
@@ -18,9 +19,8 @@ Model "autonomicznych" samochodzików jeżdżących po trasie. Trasa zawiera skr
 ***
 ## Wykonanie:
 Projekt został podzielony na 5 modułów:
-* Map
-* Turns
-* Lights
+* MapOfCity
+* NodesAndRoutes
 * Car
 * Model  
 Każdy moduł pełni funkcję ROS Node, czyli może nasłuchiwać i nadawać na ROS Topic.
@@ -33,22 +33,17 @@ Każdy moduł pełni funkcję ROS Node, czyli może nasłuchiwać i nadawać na 
 ***
 
 ## Opis modułów:
-### 1. Map
-Map pobiera informacje o mapie z pliku typu .txt tworzy ją i następnie wysyła informacje o sposobie jej wyświetlania Rviza. Trasa składa się z dróg jednokierunkowych. Jeżeli mapa wykryje subskrybentów na Topic'u "map_info" jednorazowo wysyła informacje o każdym zakręcie i skrzyżowaniu w kolejności ich występowania na mapie na ten Topic. Nadaje je w postaci map.msg. Zawartość map.msg:  
+### 1. MapOfCity
+Map pobiera informacje o mapie z pliku typu .txt i wysyła te informacje do węzła Model, NodesAndRoutes oraz sposób wyświetlania do RVIZA. Trasa składa się z dróg dwukierunkowych o różnej ilości pasów, z których można sk©ecać tylko w określonych kierunkach. Jeżeli mapa wykryje subskrybentów na Topic'u "map_info" jednorazowo wysyła informacje o każdym zakręcie i skrzyżowaniu w kolejności ich występowania na mapie na ten Topic. Nadaje je w postaci map.msg. Zawartość map.msg:  
 
-### 2. Turns
-Turns pobiera informacje od o zakrętach z Topicu "map_info" i zapisuje je do listy. Jak wykryje subskrybenta na turns_info wysyła wektor zakretów z informacją o położeniu i możliwych kierunkach jazdy na tych zakrętach.
-
-### 3. Lights
-Lights pobiera informacje od o zakrętach z Topicu "map_info" i zapisuje je do listy. Jak wykryje subskrybenta na "lights_info" wysyła wektor skrzyżowań z informacją o położeniu i informacją, w którym kierunku są zielone światła.
+### 2. NodesAndRoutes
+Pobiera informacje o mapie od MapOfCity. Na jej podstawie generuje skrzyżowania i światła, które zmieniają się automatycznie. Wysyła informacje o tym jak należy wyświetlić światła do modelu poprzez light.msg.
 
 ### 4. Car
 Obsługuje każdy samochód z osobna. Jeżeli chcemy uruchomić kolejny samochód należy otworzyć nowy terminal i włączyć tam nowy węzeł Car podając id nowego samochodu jako argument. Jeżeli chcemy dodać samochód o id już istniejącego samochodu to stary samochód zostanie wyłączony i nowy zostanie wstawiony.
-Nasłuchuje Topic'ów "turns_info", "lights_info" i "car_info". Wyszukuje zakręt lub skrzyżowanie, na które się kieruje na podstawie położenia.  
-Po uruchomieniu na pierwszym zakręcie z turns.msg kieruje się w kierunku wskazanym przez ten zakręt. Robi to poprzez odpowiednią zmianę wektora przesunięcia i kieruje się do kolejnego elementu (zakręt, skrzyżowanie) na trasie. Po dojechaniu odpowiednio blisko (wielkość radius) kolejnego elementu znajduje go w wektorze zakrętów lub skrzyżowań i pobiera informacje dotyczące kierunku i znowu aktualizuje wektor przesunięcia.
+Nasłuchuje Topic'ów "turns_info", "lights_info" i "car_info". Wyszukuje accespoint, na które się kieruje na podstawie położenia.  
+Gdy samochód dojeżdża do krzyżówki wybiera stronę, z której jedzie i przeszukuje te stronę tak długo, aż jego koordynaty się pokryją z którymś punktem wjazdowym, jeśli się aktualnie żaden nie pokrywa to jedzie dalej. Gdy tak się stanie (jest w tym punkcie) to sprawdza światło. Jeśli samochód ma zielone to losuje jedną ze stron, której vector.size jest różny od 0 (jest więc co najmniej jedna możliwość jazdy w tym kierunku z tego pasa), a następnie losuje element z tego vectora- punkt jest punktem, do którego teraz będzie zmierzał. Na tej podstawie wyliczają sobie trajektorię i jadą.
 Każdy uruchomiony węzeł Car nadaje na Topic "car_info" informacje o swoim położeniu i rozmiarze. Pozwala to uniknąć kolizji pomiędzy poszczególnymi pojazdami.
-### 5. View
-Nasluchuje Topici "lights_info", "car_info" i w funkcji callback modeluje i wysyła informacje o sposobie wizualizacji do RVIZ.
 
 ***
 ## Rodzaje wykorzystanych ROS Msg:
