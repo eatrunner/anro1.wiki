@@ -46,10 +46,15 @@ Wyszukuje accespoint(wjazdy na skrzyżowanie), na które się kieruje na podstaw
 Gdy samochód dojeżdża do krzyżówki wybiera stronę, z której jedzie i przeszukuje te stronę tak długo, aż jego koordynaty się pokryją z którymś punktem wjazdowym, jeśli się aktualnie żaden nie pokrywa to jedzie dalej. Gdy tak się stanie (jest w tym punkcie) to sprawdza światło. Jeśli samochód ma zielone to losuje jedną ze stron, której vector.size jest różny od 0 (jest więc co najmniej jedna możliwość jazdy w tym kierunku z tego pasa), a następnie losuje element z tego vectora- punkt jest punktem, do którego teraz będzie zmierzał. Na tej podstawie wyliczają sobie trajektorię i jadą.
 Każdy uruchomiony węzeł Car nadaje na Topic "car_info" informacje o swoim położeniu i rozmiarze. Pozwala to uniknąć kolizji pomiędzy poszczególnymi pojazdami.
 
-### 4. Model
-Odpowiada za przekazywanie informacji do RVIZ o tym ja wyświetlać obiekty dynamiczne (światła i samochody).
-Światła są wyświetlane jako zwykłe "Marker'y" o zmiennym kolorze.
-Wygląd samochodu jest pobierany z pliku "car.urdf".
+Po odpaleniu pliku .launch na serwer parametrów (param server) ładowany jest plik car.urdf.xacro, który odpowiada za model URDF samochodu. W pliku .launch również uruchamiamy 5 różnych przestrzeni nazw (po jednej na każdy samochód). W każdej przestrzeni nazw uruchamiany robot_state_publisher, które odpowiadają za publikowanie (dla każdego robota osobno) transformat między poszczególnymi układami linków w urdfie załadowanym na serwer jak i między układem współrzednych danego robota a globalnym ('/my_frame').
+Drugim node, który odpalamy w każdej przestrzeni nazw (namespace) jest JointStatePublisher: odpowiada on za publikowanie na topic /sensor_msgs/JointState ruchomych jointów (polączeń) każdego robota.
 
+Same obiekty Car nalezy oddzielnie uruchomić z terminala, a następnie dodać do Rviza RobotModel or odpowiedni dla niego prefix /tf (zarówno pierwsze litery nazw samochodów oraz prefix tf muszą być takie same i dla kolejnych samochodów są kolejnymi literami alfabetu).
+
+
+### 4. Model
+Odpowiada za przekazywanie informacji do RVIZ o tym ja wyświetlać obiekty dynamiczne (światła).
+Światła są wyświetlane jako zwykłe "Marker'y" o zmiennym kolorze. 
+ 
 
 
