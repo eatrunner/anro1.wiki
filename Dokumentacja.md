@@ -26,7 +26,7 @@ Projekt został podzielony na 5 modułów:
 Każdy moduł pełni funkcję ROS Node, czyli może nasłuchiwać i nadawać na ROS Topic.
 
 ### Schemat modułów z nazwami Topic na które nadają Msg:
-![xxx](https://github.com/eatrunner/anro1/blob/master/Dokumentacja/Schemat.jpg)
+![](https://github.com/eatrunner/anro1/blob/master/Dokumentacja/Schemat.jpg)
 
 
 
