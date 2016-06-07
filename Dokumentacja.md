@@ -15,7 +15,10 @@ Autorzy:
 ***
 ## Zadanie:
 Model "autonomicznych" samochodzików jeżdżących po trasie. Trasa zawiera skrzyżowania, na których ruch jest organizowany poprzez światła drogowe.
-
+***
+## Instalacja i ruchamianie:
+Do instalacji służy skrypt Installation.sh, który należy uruchomić w katalogu */catkin_ws.
+Do uruchamiania programu służy skrypt RunProjekt.sh, który należy uruchomić w katalogu */catkin_ws.
 ***
 ## Wykonanie:
 Projekt został podzielony na 5 modułów:
