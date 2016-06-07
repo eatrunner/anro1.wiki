@@ -1,6 +1,6 @@
 # Symulacja ruchu drogowego
 Autorzy:
-Koordynator:
+  Koordynator:
 * Karol Niedzielewski
 Moduł Car:
 * Aleksander Brzozowski
