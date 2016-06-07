@@ -1,22 +1,35 @@
 # Symulacja ruchu drogowego
 Autorzy:
-* Aleksander Brzozowski
-* Kamil Gabryjelski
-* Daniel Giełdowski
-* Mateusz Koroś
+Koordynator:
 * Karol Niedzielewski
+Moduł Car:
+* Aleksander Brzozowski
+* Mateusz Koroś
 * Ksawery Pasikowski
-* Michał Pilarek
-* Antek Różański
 * Paweł Rybak
-* Konrad Sobolewski
+Moduł NodesAndRoutes:
+* Michał Pilarek
 * Kacper Szczypior
+Moduł MapOfCity i Model
+* Kamil Gabryjelski
+* Antek Różański
+* Konrad Sobolewski
+Serwisy:
+* Daniel Giełdowski
+
+
+
+
+
+
+
+
 
 ***
 ## Zadanie:
 Model "autonomicznych" samochodzików jeżdżących po trasie. Trasa zawiera skrzyżowania, na których ruch jest organizowany poprzez światła drogowe.
 ***
-## Instalacja i ruchamianie:
+## Instalacja i uruchamianie:
 Do instalacji służy skrypt Installation.sh, który należy uruchomić w katalogu */catkin_ws.
 Do uruchamiania programu służy skrypt RunProjekt.sh, który należy uruchomić w katalogu */catkin_ws.
 ***
