@@ -40,6 +40,7 @@ Map pobiera informacje o mapie z pliku "mapa1.txt" i wysyła te informacje do w�
 Pobiera informacje o mapie od MapOfCity. Na jej podstawie generuje skrzyżowania i światła, które zmieniają się automatycznie. Wysyła informacje o tym jak należy wyświetlić światła do modelu poprzez light.msg. Do samochodów wysyła na Topic'u "nodes_info".
 
 ### 3. Car
+Uruchamianie: `rosrun anro1 Car [nazwa samochodu]`
 Obsługuje każdy samochód z osobna. Jeżeli chcemy uruchomić kolejny samochód należy otworzyć nowy terminal i włączyć tam nowy węzeł Car podając id nowego samochodu jako argument. Jeżeli chcemy dodać samochód o id już istniejącego samochodu to stary samochód zostanie wyłączony i nowy zostanie wstawiony.
 Nasłuchuje Topic'ów "nodes_info" i "car_info".
 Wyszukuje accespoint(wjazdy na skrzyżowanie), na które się kieruje na podstawie jego położenia.
