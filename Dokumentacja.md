@@ -1,20 +1,20 @@
 # Symulacja ruchu drogowego
-Autorzy:
-  Koordynator:
+Autorzy:  
+Koordynator:  
 * Karol Niedzielewski
-Moduł Car:
+Moduł Car:  
 * Aleksander Brzozowski
 * Mateusz Koroś
 * Ksawery Pasikowski
 * Paweł Rybak
-Moduł NodesAndRoutes:
+Moduł NodesAndRoutes:  
 * Michał Pilarek
 * Kacper Szczypior
-Moduł MapOfCity i Model
+Moduł MapOfCity i Model:  
 * Kamil Gabryjelski
 * Antek Różański
 * Konrad Sobolewski
-Serwisy:
+Serwisy:  
 * Daniel Giełdowski
 
 
